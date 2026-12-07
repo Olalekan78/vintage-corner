@@ -1,0 +1,16 @@
+{
+  "name": "vintage-community",
+  "version": "1.0.0",
+  "description": "Vintage Corner — a small public community site where anyone can post vintage items and talk about them.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
