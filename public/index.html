@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Corner — Post &amp; Talk About Vintage Finds</title>
+<meta name="description" content="A friendly community for vintage lovers. Post your finds — furniture, vinyl, cameras, clothes and more — and talk about them.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <h1 class="site-title" id="siteName">Vintage Corner</h1>
+      <p class="tagline">Old things, good stories. Post a find, tell its tale, talk vintage.</p>
+    </div>
+    <button class="btn btn-primary" id="openPostFormBtn">+ Post an item</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Post form (hidden until opened) -->
+  <section id="postFormSection" class="card form-card" hidden>
+    <h2>Post a vintage item</h2>
+    <p class="hint">No account needed — just pick a nickname that will show next to your post.</p>
+    <form id="postForm" enctype="multipart/form-data">
+      <label>Title *
+        <input type="text" name="title" maxlength="120" required placeholder="e.g. My dad's 1974 turntable, still spinning">
+      </label>
+      <label>Your nickname * <span class="hint-inline">(shown publicly)</span>
+        <input type="text" name="nickname" maxlength="30" required placeholder="e.g. VinylFan88">
+      </label>
+      <label>The story * <span class="hint-inline">(where you found it, what it means to you, what you want to know)</span>
+        <textarea name="story" rows="5" maxlength="5000" required placeholder="Tell the story behind it..."></textarea>
+      </label>
+      <div class="form-row">
+        <label>Category *
+          <select name="category" required id="categorySelect"></select>
+        </label>
+        <label>Era *
+          <select name="era" required id="eraSelect"></select>
+        </label>
+        <label>Condition *
+          <select name="condition" required>
+            <option>Mint</option><option>Good</option><option>Fair</option><option>For restoration</option>
+          </select>
+        </label>
+      </div>
+      <label>Location <span class="hint-inline">(optional — city, town or just “somewhere”)</span>
+        <input type="text" name="location" maxlength="80" placeholder="e.g. Atlanta, GA">
+      </label>
+      <fieldset class="photo-field">
+        <legend>Photo <span class="hint-inline">(optional — pick one way)</span></legend>
+        <label>Upload a photo
+          <input type="file" name="photo" accept="image/jpeg,image/png,image/gif,image/webp">
+        </label>
+        <p class="or">— or —</p>
+        <label>Paste an image link
+          <input type="url" name="image_url" maxlength="500" placeholder="https://example.com/my-photo.jpg">
+        </label>
+      </fieldset>
+      <p class="form-error" id="formError" hidden></p>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" id="submitPostBtn">Post it</button>
+        <button type="button" class="btn btn-ghost" id="cancelPostBtn">Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters card" id="filtersBar">
+    <input type="search" id="searchInput" placeholder="Search posts, stories, nicknames..." aria-label="Search posts">
+    <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+    <select id="eraFilter" aria-label="Filter by era"><option value="">All eras</option></select>
+    <button class="btn btn-ghost" id="clearFiltersBtn">Clear</button>
+  </section>
+
+  <!-- Feed -->
+  <section id="feedSection">
+    <p id="feedStatus" class="feed-status">Loading finds...</p>
+    <div id="feed" class="feed"></div>
+  </section>
+
+  <!-- Item detail -->
+  <section id="detailSection" hidden>
+    <button class="btn btn-ghost" id="backBtn">&larr; Back to all finds</button>
+    <article id="detail" class="card detail-card"></article>
+    <section class="card comments-card">
+      <h2>Discussion <span id="commentCount"></span></h2>
+      <div id="comments"></div>
+      <form id="commentForm">
+        <h3>Join the conversation</h3>
+        <div class="form-row">
+          <label>Your nickname *
+            <input type="text" name="nickname" maxlength="30" required placeholder="e.g. VinylFan88">
+          </label>
+        </div>
+        <label>Comment *
+          <textarea name="body" rows="3" maxlength="1000" required placeholder="Share a thought, ask a question, tell your own story..."></textarea>
+        </label>
+        <p class="form-error" id="commentError" hidden></p>
+        <button type="submit" class="btn btn-primary">Post comment</button>
+      </form>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong id="footerSiteName">Vintage Corner</strong> — a community for vintage lovers. Be kind, be honest about condition, and never share personal details like your address or phone number.</p>
+    <p class="fine">Posts are public. The site owner can hide or remove anything that breaks the spirit of the place. <a href="/admin.html">Owner login</a></p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Admin — Vintage Corner</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div>
+      <h1 class="site-title">Owner Admin</h1>
+      <p class="tagline">Moderate posts and comments. Only you can see this page's controls — it needs the admin password.</p>
+    </div>
+    <a class="btn btn-ghost" style="color:#fff8ec;border-color:#fff8ec" href="/">← Back to the site</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="loginCard" style="margin-top:18px">
+    <h2>Log in</h2>
+    <p class="hint">The password comes from the <code>ADMIN_PASSWORD</code> environment variable set when the server was started. It is never stored in the code.</p>
+    <form id="loginForm">
+      <label>Admin password
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <p class="form-error" id="loginError" hidden></p>
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+  </section>
+
+  <section id="adminPanel" hidden style="margin-top:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h2>Moderation</h2>
+      <button class="btn btn-ghost" id="logoutBtn">Log out</button>
+    </div>
+    <p class="hint">Reported items are highlighted. <strong>Hide</strong> removes a post or comment from public view (you can undo it). <strong>Delete</strong> removes it permanently, including its photo file. Example posts are labelled so you can clear them out once real posts arrive.</p>
+
+    <h3>Posts</h3>
+    <div style="overflow-x:auto">
+      <table class="admin-table" id="postsTable">
+        <thead><tr><th>Post</th><th>By</th><th>Reports</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:24px">Comments</h3>
+    <div style="overflow-x:auto">
+      <table class="admin-table" id="commentsTable">
+        <thead><tr><th>Comment</th><th>By</th><th>On post</th><th>Reports</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script src="/admin.js"></script>
+</body>
+</html>
